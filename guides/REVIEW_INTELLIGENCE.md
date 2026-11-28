@@ -80,7 +80,7 @@ Different Bitcoin implementations require categorically different review standar
 
 A true alternative implementation satisfies three conditions. First, an independent formal mathematical specification of consensus rules exists, produced without deriving from Bitcoin Core's codebase. Second, consensus compatibility is proven through differential testing against the full chain history rather than through code inheritance. Third, governance is independent of Bitcoin Core's development process.
 
-Bitcoin Commons is the primary example. It is built against the Orange Paper, a formal mathematical specification of Bitcoin's consensus rules developed independently of Core. No signed full-chain differential log is published. Block accept or reject and script results against Core are checked in the ranges the bench covers. That is not a completed record from genesis to tip. Its governance is entirely separate from Core.
+Bitcoin Commons is the primary example. It is built against the Orange Paper, a formal mathematical specification of Bitcoin's consensus rules developed independently of Core. No signed full-chain differential log is published. Block accept or reject and script results against Core are checked in the ranges the bench covers, through the Extra cache tip, about block 912723. That is not a completed record from genesis to the live tip. Its governance is entirely separate from Core.
 
 The review standard for this category is fidelity to the formal specification and integrity of the differential testing record. When code diverges from the specification, that is the highest-weight class of problem the review intelligence can identify.
 
@@ -164,7 +164,7 @@ Every specification divergence flag includes three elements: the specific sectio
 
 ### The Differential Testing Record
 
-Bitcoin Commons's differential testing system runs Bitcoin Commons and Bitcoin Core against the same blocks and checks two properties: block accept or reject, and script results. No signed log covers every block from genesis to the current tip. Put a completed-chain sentence back in this section only when that log exists.
+Bitcoin Commons's differential testing system runs Bitcoin Commons and Bitcoin Core against the same blocks and checks two properties: block accept or reject, and script results. No signed log covers every block from genesis to the current tip. The operator record covers the Extra cache tip, about block 912723. Put a completed-chain sentence back in this section only when a signed log exists.
 
 These are not two separate test suites. They are two things the same differential testing system checks. A PR that would cause either property to disagree on a covered range is a consensus-critical problem.
 
